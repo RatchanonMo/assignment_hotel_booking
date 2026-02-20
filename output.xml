@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.11.7 on darwin)" generated="2026-02-21T05:02:04.567507" rpa="false" schemaversion="5">
+<suite id="s1" name="Test Hotel Booking Negative Cases" source="/Users/whitemalt/cu_robot_framework/assignment_hotel_booking/testcases/test_hotel_booking_negative_cases.robot">
+<test id="s1-t1" name="TC002: Submit Form With Missing First Name" line="11">
+<kw name="Open Hotel Booking Page" owner="hotel_booking_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:04.780003" level="INFO">Opening browser 'chrome' to base url 'https://panaryco.wixsite.com/myhotel'.</msg>
+<arg>${HOTEL_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-21T05:02:04.779869" elapsed="2.065284"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-21T05:02:06.845609" elapsed="0.418062"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:04.779483" elapsed="2.484373"/>
+</kw>
+<kw name="Given Fill Last Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:07.264682" level="INFO">Typing text 'Doe' into text field 'xpath=//input[@name='last-name']'.</msg>
+<arg>xpath=//input[@name='last-name']</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:07.264429" elapsed="0.111919"/>
+</kw>
+<arg>${VALID_LAST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:07.264199" elapsed="0.112239"/>
+</kw>
+<kw name="And Fill Phone" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:07.377196" level="INFO">Typing text '0812345678' into text field 'xpath=//input[@name='phone']'.</msg>
+<arg>xpath=//input[@name='phone']</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:07.377022" elapsed="0.042577"/>
+</kw>
+<arg>${VALID_PHONE}</arg>
+<status status="PASS" start="2026-02-21T05:02:07.376647" elapsed="0.043047"/>
+</kw>
+<kw name="And Fill Email" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:07.420192" level="INFO">Typing text 'john.doe@example.com' into text field 'xpath=//input[@name='email']'.</msg>
+<arg>xpath=//input[@name='email']</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:07.420070" elapsed="0.049719"/>
+</kw>
+<arg>${VALID_EMAIL}</arg>
+<status status="PASS" start="2026-02-21T05:02:07.419883" elapsed="0.050006"/>
+</kw>
+<kw name="And Fill Number Of Adults" owner="hotel_booking_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-21T05:02:07.470311" elapsed="0.014726"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:08.487794" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:07.485309" elapsed="1.002560"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:08.488140" level="INFO">Clicking element 'xpath=//*[contains(@id,'collection_comp')]'.</msg>
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:08.488005" elapsed="0.045704"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:09.037218" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:08.534184" elapsed="0.503129"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:09.037733" level="INFO">Executing JavaScript:
+document.querySelector('[id="menuitem-2"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('[id="menuitem-${number}"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:09.037420" elapsed="0.006829"/>
+</kw>
+<arg>${VALID_NUMBER_OF_ADULTS}</arg>
+<status status="PASS" start="2026-02-21T05:02:07.470105" elapsed="1.574227"/>
+</kw>
+<kw name="And Accept Terms And Conditions" owner="hotel_booking_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:09.044949" level="INFO">Executing JavaScript:
+document.querySelector('input[type="checkbox"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('input[type="checkbox"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:09.044727" elapsed="0.004948"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:09.044543" elapsed="0.005217"/>
+</kw>
+<kw name="Close Browser Window" owner="hotel_booking_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-02-21T05:02:09.050146" elapsed="0.080660"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:09.049988" elapsed="0.080897"/>
+</kw>
+<doc>Verify error message when First Name is blank (Single False)</doc>
+<tag>negative_case</tag>
+<tag>required_field</tag>
+<tag>single_false</tag>
+<status status="PASS" start="2026-02-21T05:02:04.778981" elapsed="4.351967"/>
+</test>
+<test id="s1-t2" name="TC003: Submit Form With Missing Last Name" line="25">
+<kw name="Open Hotel Booking Page" owner="hotel_booking_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:09.131805" level="INFO">Opening browser 'chrome' to base url 'https://panaryco.wixsite.com/myhotel'.</msg>
+<arg>${HOTEL_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-21T05:02:09.131688" elapsed="1.365597"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-21T05:02:10.497657" elapsed="0.434879"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:09.131419" elapsed="1.801216"/>
+</kw>
+<kw name="Given Fill First Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:10.933361" level="INFO">Typing text 'John' into text field 'xpath=//input[@name='first-name']'.</msg>
+<arg>xpath=//input[@name='first-name']</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:10.933201" elapsed="0.104259"/>
+</kw>
+<arg>${VALID_FIRST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:10.932950" elapsed="0.104591"/>
+</kw>
+<kw name="And Fill Phone" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:11.037982" level="INFO">Typing text '0812345678' into text field 'xpath=//input[@name='phone']'.</msg>
+<arg>xpath=//input[@name='phone']</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:11.037874" elapsed="0.044994"/>
+</kw>
+<arg>${VALID_PHONE}</arg>
+<status status="PASS" start="2026-02-21T05:02:11.037702" elapsed="0.045240"/>
+</kw>
+<kw name="And Fill Email" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:11.083387" level="INFO">Typing text 'john.doe@example.com' into text field 'xpath=//input[@name='email']'.</msg>
+<arg>xpath=//input[@name='email']</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:11.083284" elapsed="0.045813"/>
+</kw>
+<arg>${VALID_EMAIL}</arg>
+<status status="PASS" start="2026-02-21T05:02:11.083116" elapsed="0.046203"/>
+</kw>
+<kw name="And Fill Number Of Adults" owner="hotel_booking_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-21T05:02:11.129728" elapsed="0.014137"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:12.145394" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:11.143997" elapsed="1.001474"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:12.145709" level="INFO">Clicking element 'xpath=//*[contains(@id,'collection_comp')]'.</msg>
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:12.145585" elapsed="0.048037"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:12.694195" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:12.193739" elapsed="0.500550"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:12.694799" level="INFO">Executing JavaScript:
+document.querySelector('[id="menuitem-2"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('[id="menuitem-${number}"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:12.694411" elapsed="0.007026"/>
+</kw>
+<arg>${VALID_NUMBER_OF_ADULTS}</arg>
+<status status="PASS" start="2026-02-21T05:02:11.129543" elapsed="1.572291"/>
+</kw>
+<kw name="And Accept Terms And Conditions" owner="hotel_booking_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:12.702772" level="INFO">Executing JavaScript:
+document.querySelector('input[type="checkbox"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('input[type="checkbox"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:12.702546" elapsed="0.004964"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:12.702258" elapsed="0.005326"/>
+</kw>
+<kw name="Close Browser Window" owner="hotel_booking_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-02-21T05:02:12.708080" elapsed="0.094339"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:12.707783" elapsed="0.094732"/>
+</kw>
+<doc>Verify error message when Last Name is blank (Single False)</doc>
+<tag>negative_case</tag>
+<tag>required_field</tag>
+<tag>single_false</tag>
+<status status="PASS" start="2026-02-21T05:02:09.131143" elapsed="3.671601"/>
+</test>
+<test id="s1-t3" name="TC004: Submit Form With Missing Phone" line="39">
+<kw name="Open Hotel Booking Page" owner="hotel_booking_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:12.803818" level="INFO">Opening browser 'chrome' to base url 'https://panaryco.wixsite.com/myhotel'.</msg>
+<arg>${HOTEL_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-21T05:02:12.803671" elapsed="1.396900"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-21T05:02:14.200799" elapsed="0.436621"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:12.803487" elapsed="1.834020"/>
+</kw>
+<kw name="Given Fill First Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:14.638087" level="INFO">Typing text 'John' into text field 'xpath=//input[@name='first-name']'.</msg>
+<arg>xpath=//input[@name='first-name']</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:14.637947" elapsed="0.099548"/>
+</kw>
+<arg>${VALID_FIRST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:14.637749" elapsed="0.099817"/>
+</kw>
+<kw name="And Fill Last Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:14.737997" level="INFO">Typing text 'Doe' into text field 'xpath=//input[@name='last-name']'.</msg>
+<arg>xpath=//input[@name='last-name']</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:14.737886" elapsed="0.044146"/>
+</kw>
+<arg>${VALID_LAST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:14.737721" elapsed="0.044384"/>
+</kw>
+<kw name="And Fill Email" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:14.782556" level="INFO">Typing text 'john.doe@example.com' into text field 'xpath=//input[@name='email']'.</msg>
+<arg>xpath=//input[@name='email']</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:14.782432" elapsed="0.057563"/>
+</kw>
+<arg>${VALID_EMAIL}</arg>
+<status status="PASS" start="2026-02-21T05:02:14.782265" elapsed="0.058106"/>
+</kw>
+<kw name="And Fill Number Of Adults" owner="hotel_booking_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-21T05:02:14.840896" elapsed="0.012130"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:15.856029" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:14.853157" elapsed="1.002988"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:15.856490" level="INFO">Clicking element 'xpath=//*[contains(@id,'collection_comp')]'.</msg>
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:15.856301" elapsed="0.054809"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:16.412577" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:15.911309" elapsed="0.501497"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:16.420124" level="INFO">Executing JavaScript:
+document.querySelector('[id="menuitem-2"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('[id="menuitem-${number}"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:16.413249" elapsed="0.015971"/>
+</kw>
+<arg>${VALID_NUMBER_OF_ADULTS}</arg>
+<status status="PASS" start="2026-02-21T05:02:14.840671" elapsed="1.588654"/>
+</kw>
+<kw name="And Accept Terms And Conditions" owner="hotel_booking_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:16.430262" level="INFO">Executing JavaScript:
+document.querySelector('input[type="checkbox"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('input[type="checkbox"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:16.429963" elapsed="0.004567"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:16.429758" elapsed="0.004872"/>
+</kw>
+<kw name="Close Browser Window" owner="hotel_booking_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-02-21T05:02:16.436157" elapsed="0.078757"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:16.435438" elapsed="0.079559"/>
+</kw>
+<doc>Verify error message when Phone is blank (Single False)</doc>
+<tag>negative_case</tag>
+<tag>required_field</tag>
+<tag>single_false</tag>
+<status status="PASS" start="2026-02-21T05:02:12.803194" elapsed="3.711884"/>
+</test>
+<test id="s1-t4" name="TC005: Submit Form With Missing Email" line="53">
+<kw name="Open Hotel Booking Page" owner="hotel_booking_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:16.516261" level="INFO">Opening browser 'chrome' to base url 'https://panaryco.wixsite.com/myhotel'.</msg>
+<arg>${HOTEL_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-21T05:02:16.516022" elapsed="2.143821"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-21T05:02:18.660173" elapsed="0.396097"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:16.515871" elapsed="2.540495"/>
+</kw>
+<kw name="Given Fill First Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:19.070794" level="INFO">Typing text 'John' into text field 'xpath=//input[@name='first-name']'.</msg>
+<arg>xpath=//input[@name='first-name']</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:19.056820" elapsed="0.112005"/>
+</kw>
+<arg>${VALID_FIRST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:19.056621" elapsed="0.112304"/>
+</kw>
+<kw name="And Fill Last Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:19.169530" level="INFO">Typing text 'Doe' into text field 'xpath=//input[@name='last-name']'.</msg>
+<arg>xpath=//input[@name='last-name']</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:19.169415" elapsed="0.044201"/>
+</kw>
+<arg>${VALID_LAST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:19.169237" elapsed="0.044471"/>
+</kw>
+<kw name="And Fill Phone" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:19.214239" level="INFO">Typing text '0812345678' into text field 'xpath=//input[@name='phone']'.</msg>
+<arg>xpath=//input[@name='phone']</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:19.214031" elapsed="0.053831"/>
+</kw>
+<arg>${VALID_PHONE}</arg>
+<status status="PASS" start="2026-02-21T05:02:19.213871" elapsed="0.054149"/>
+</kw>
+<kw name="And Fill Number Of Adults" owner="hotel_booking_keywords">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-02-21T05:02:19.268487" elapsed="0.011912"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:20.283012" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:19.280526" elapsed="1.003236"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:20.285074" level="INFO">Clicking element 'xpath=//*[contains(@id,'collection_comp')]'.</msg>
+<arg>xpath=//*[contains(@id,'collection_comp')]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:20.284451" elapsed="0.046695"/>
+</kw>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-02-21T05:02:20.831598" level="INFO">Slept 500 milliseconds.</msg>
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-02-21T05:02:20.331274" elapsed="0.500419"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:20.832363" level="INFO">Executing JavaScript:
+document.querySelector('[id="menuitem-2"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('[id="menuitem-${number}"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:20.831852" elapsed="0.008696"/>
+</kw>
+<arg>${VALID_NUMBER_OF_ADULTS}</arg>
+<status status="PASS" start="2026-02-21T05:02:19.268221" elapsed="1.572506"/>
+</kw>
+<kw name="And Accept Terms And Conditions" owner="hotel_booking_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:20.841417" level="INFO">Executing JavaScript:
+document.querySelector('input[type="checkbox"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('input[type="checkbox"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:20.841186" elapsed="0.005194"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:20.840995" elapsed="0.005455"/>
+</kw>
+<kw name="Close Browser Window" owner="hotel_booking_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-02-21T05:02:20.846906" elapsed="0.087785"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:20.846738" elapsed="0.088036"/>
+</kw>
+<doc>Verify error message when Email is blank (Single False)</doc>
+<tag>negative_case</tag>
+<tag>required_field</tag>
+<tag>single_false</tag>
+<status status="PASS" start="2026-02-21T05:02:16.515572" elapsed="4.419268"/>
+</test>
+<test id="s1-t5" name="TC006: Submit Form With Missing Number Of Adults" line="67">
+<kw name="Open Hotel Booking Page" owner="hotel_booking_keywords" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:20.935882" level="INFO">Opening browser 'chrome' to base url 'https://panaryco.wixsite.com/myhotel'.</msg>
+<arg>${HOTEL_URL}</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-02-21T05:02:20.935764" elapsed="1.513000"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-02-21T05:02:22.449153" elapsed="0.439526"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:20.935593" elapsed="1.953258"/>
+</kw>
+<kw name="Given Fill First Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:22.889509" level="INFO">Typing text 'John' into text field 'xpath=//input[@name='first-name']'.</msg>
+<arg>xpath=//input[@name='first-name']</arg>
+<arg>${first_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:22.889357" elapsed="0.103049"/>
+</kw>
+<arg>${VALID_FIRST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:22.889137" elapsed="0.103363"/>
+</kw>
+<kw name="And Fill Last Name" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:22.993017" level="INFO">Typing text 'Doe' into text field 'xpath=//input[@name='last-name']'.</msg>
+<arg>xpath=//input[@name='last-name']</arg>
+<arg>${last_name}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:22.992902" elapsed="0.045024"/>
+</kw>
+<arg>${VALID_LAST_NAME}</arg>
+<status status="PASS" start="2026-02-21T05:02:22.992709" elapsed="0.045285"/>
+</kw>
+<kw name="And Fill Phone" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:23.038640" level="INFO">Typing text '0812345678' into text field 'xpath=//input[@name='phone']'.</msg>
+<arg>xpath=//input[@name='phone']</arg>
+<arg>${phone}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:23.038523" elapsed="0.057827"/>
+</kw>
+<arg>${VALID_PHONE}</arg>
+<status status="PASS" start="2026-02-21T05:02:23.038302" elapsed="0.058125"/>
+</kw>
+<kw name="And Fill Email" owner="hotel_booking_keywords">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:23.097687" level="INFO">Typing text 'john.doe@example.com' into text field 'xpath=//input[@name='email']'.</msg>
+<arg>xpath=//input[@name='email']</arg>
+<arg>${email}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-02-21T05:02:23.097356" elapsed="0.051127"/>
+</kw>
+<arg>${VALID_EMAIL}</arg>
+<status status="PASS" start="2026-02-21T05:02:23.096728" elapsed="0.051826"/>
+</kw>
+<kw name="And Accept Terms And Conditions" owner="hotel_booking_keywords">
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-02-21T05:02:23.149103" level="INFO">Executing JavaScript:
+document.querySelector('input[type="checkbox"]').click();
+Without any arguments.</msg>
+<arg>document.querySelector('input[type="checkbox"]').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-02-21T05:02:23.148862" elapsed="0.003108"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:23.148716" elapsed="0.003314"/>
+</kw>
+<kw name="Close Browser Window" owner="hotel_booking_keywords" type="TEARDOWN">
+<kw name="Close All Browsers" owner="SeleniumLibrary">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2026-02-21T05:02:23.152287" elapsed="0.083617"/>
+</kw>
+<status status="PASS" start="2026-02-21T05:02:23.152171" elapsed="0.083813"/>
+</kw>
+<doc>Verify error message when Number of Adults is blank (Single False)</doc>
+<tag>negative_case</tag>
+<tag>required_field</tag>
+<tag>single_false</tag>
+<status status="PASS" start="2026-02-21T05:02:20.935141" elapsed="2.300909"/>
+</test>
+<doc>Negative Cases - Hotel Booking Form Validation (Single Field False)</doc>
+<status status="PASS" start="2026-02-21T05:02:04.568527" elapsed="18.667867"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="5" fail="0" skip="0">negative_case</stat>
+<stat pass="5" fail="0" skip="0">required_field</stat>
+<stat pass="5" fail="0" skip="0">single_false</stat>
+</tag>
+<suite>
+<stat name="Test Hotel Booking Negative Cases" id="s1" pass="5" fail="0" skip="0">Test Hotel Booking Negative Cases</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
